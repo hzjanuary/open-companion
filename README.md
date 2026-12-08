@@ -50,7 +50,11 @@ and a configured model provider. Host Python, uv, public HTTPS, Qdrant and
 Graphify are not required for this path.
 
 The [self-hosted quickstart](docs/runbooks/self-hosted-quickstart.md) is the
-complete setup guide. Clone the existing public repository:
+complete setup guide. The default Debian image has unresolved security findings.
+See the [image security notice and optional local Alpine
+evaluation](docs/runbooks/optional-alpine-image.md) before building for operation.
+
+Clone the existing public repository:
 
 ```bash
 git clone https://github.com/hzjanuary/open-companion.git
