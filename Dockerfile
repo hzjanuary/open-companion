@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:0.6.5 AS uv
 
-FROM python:3.12-slim AS builder
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
 
 COPY --from=uv /uv /uvx /bin/
 WORKDIR /app
@@ -13,7 +13,7 @@ COPY backend ./backend
 COPY alembic ./alembic
 RUN uv sync --locked --no-dev
 
-FROM python:3.12-slim AS runtime
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 
 RUN groupadd --system january && useradd --system --gid january --create-home january
 WORKDIR /app

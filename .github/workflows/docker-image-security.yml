@@ -1,0 +1,58 @@
+name: Docker image vulnerability audit (independent)
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  image-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build local image without publication
+        run: docker build --pull --no-cache -t january-image-security:local .
+      - name: Scan fresh image with pinned Trivy
+        run: |
+          mkdir -p .local/image-security
+          docker image save january-image-security:local -o .local/image-security/image.tar
+          docker run --rm -v "$PWD/.local/image-security:/scan" \
+            aquasec/trivy@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c \
+            image --input /scan/image.tar --scanners vuln --format json \
+            --output /scan/vulnerabilities.json --exit-code 0 --no-progress
+      - name: Reject any HIGH or CRITICAL findings
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+          from collections import Counter
+          from pathlib import Path
+          report = Path(".local/image-security/vulnerabilities.json")
+          if not report.is_file():
+              sys.exit("No Trivy report; image security is NOT verified")
+          payload = json.loads(report.read_text())
+          results = payload.get("Results")
+          if payload.get("ArtifactType") != "container_image" or not isinstance(results, list) or not results:
+              sys.exit("Incomplete Trivy image vulnerability report")
+          counts = Counter(
+              finding.get("Severity", "UNKNOWN")
+              for result in results
+              for finding in result.get("Vulnerabilities", [])
+          )
+          print(f"Image findings: {dict(counts)}")
+          if counts["HIGH"] or counts["CRITICAL"]:
+              sys.exit("Image security NO-GO: unsuppressed HIGH/CRITICAL vulnerabilities")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: january-image-security-${{ github.run_id }}
+          path: .local/image-security/vulnerabilities.json
+          if-no-files-found: warn
+          retention-days: 14
