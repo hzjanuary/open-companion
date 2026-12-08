@@ -1,0 +1,31 @@
+name: January optional Alpine native ARM64 proof
+on:
+  push:
+    branches: [proof/january-alpine-arm64-20261208]
+permissions:
+  contents: read
+jobs:
+  optional-alpine-arm64-proof:
+    if: github.event.created && github.repository == 'hzjanuary/open-companion' && github.ref == 'refs/heads/proof/january-alpine-arm64-20261208'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Verify optional Alpine on the native hosted runner
+        env:
+          PROOF_RUNNER_ARCH: ${{ runner.arch }}
+        run: bash scripts/proof/january-alpine-native-arm64.sh
+      - name: Preserve small independent verification receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: january-optional-alpine-arm64-proof
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/january-alpine-arm64-proof/evidence/*.txt
+            ${{ runner.temp }}/january-alpine-arm64-proof/evidence/*.json
