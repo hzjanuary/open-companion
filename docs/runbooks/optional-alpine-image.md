@@ -12,6 +12,15 @@ volumes, custom host binds or private configuration of an existing deployment.
 Take a protected backup before considering a separate upgrade with real data.
 Never change host file ownership automatically.
 
+The Alpine image explicitly builds with UID/GID 101:102 and fails if those
+IDs cannot be allocated. This does not preserve the observed Debian UID/GID
+999:999. Verify read/write permissions using a disposable copy of every
+**custom application bind mount** and the exact target image as its default
+non-root user. Confirm backup and rollback using the copy before any cutover.
+Keep PostgreSQL/Qdrant data volumes owned by their own services; never apply
+blanket ownership changes. Keep the setup tool's host-operator UID/GID
+override for the workspace bind, independently of the runtime identity.
+
 From the reviewed source, build a unique local tag:
 
 ```sh
@@ -23,7 +32,11 @@ docker image inspect january-self-host:alpine-local \
 Scan this exact image and retain the unsuppressed results against a fresh
 vulnerability database, including findings without an upstream fix. Treat an
 incomplete scan as failed verification. A prior result does not cover a fresh
-build from mutable package repositories.
+build from mutable package repositories. Both parent manifests are pinned,
+but signed Alpine repositories still supply updates to installed packages and
+may change. Retain the manifest and actual platform digest, resolved package
+versions, image digest and SBOM alongside each scan. These records let reviewers
+verify exactly what was evaluated, not guarantee byte-identical rebuilds.
 
 For further evaluation, use a new project with disposable PostgreSQL and Redis
 and no live bot or provider credentials. The Compose wrapper reads the image
