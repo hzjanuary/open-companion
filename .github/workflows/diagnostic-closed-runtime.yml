@@ -1,12 +1,14 @@
 name: January closed self-host runtime proof
 on:
   pull_request:
-    branches: [security/docker-image-refresh-2026-12]
+    branches: [main, security/docker-image-refresh-2026-12]
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   closed-runtime:
-    if: github.head_ref == 'experiment/al2023-image-audit-dec14'
+    if: github.event_name == 'push' || github.head_ref == 'experiment/al2023-image-audit-dec14'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
