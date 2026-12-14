@@ -111,7 +111,10 @@ def execute(command: list[str], *, timeout: int = 120) -> str:
             ("Control API returned an invalid response shape", "setup_api_bad_shape"),
             ("Permission denied", "setup_permission_denied"),
             ("Read-only file system", "setup_read_only"),
-            ("Operator setup/check failed; values redacted.", "setup_redacted_exception"),
+            (
+                "Operator setup/check failed; values redacted.",
+                "setup_redacted_exception",
+            ),
             ("Operator setup/check failed:", "setup_safe_error"),
         ):
             if signature in result.stderr or signature in result.stdout:
