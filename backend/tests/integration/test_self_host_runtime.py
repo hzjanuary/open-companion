@@ -97,6 +97,24 @@ def execute(command: list[str], *, timeout: int = 120) -> str:
         if executable == "curl"
         else "command_failure"
     )
+    if result.returncode != 0 and "setup_operator.py" in command:
+        # Report a fixed diagnostic label only; raw process output may contain secrets.
+        for signature, label in (
+            ("Authenticated setup rejected (HTTP 401)", "setup_unauthorized"),
+            ("Authenticated setup rejected (HTTP 403)", "setup_forbidden"),
+            ("Authenticated setup rejected (HTTP 409)", "setup_conflict"),
+            ("Authenticated setup rejected (HTTP 422)", "setup_invalid"),
+            ("Authenticated setup rejected (HTTP 500)", "setup_internal_error"),
+            ("Control API unavailable", "setup_api_unavailable"),
+            ("Control API returned an invalid response shape", "setup_api_bad_shape"),
+            ("Permission denied", "setup_permission_denied"),
+            ("Read-only file system", "setup_read_only"),
+            ("Operator setup/check failed; values redacted.", "setup_redacted_exception"),
+            ("Operator setup/check failed:", "setup_safe_error"),
+        ):
+            if signature in result.stderr:
+                category = label
+                break
     require(
         result.returncode == 0,
         f"Owned runtime proof command failed: {executable} "
