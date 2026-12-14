@@ -7,7 +7,7 @@ documented residual risks for source-only distribution (Option B). Independent
 OpenCode Audit V2 completed with verdict NOT READY; this is not an independent
 security certification. No official prebuilt Docker image, binary or hosted
 service is approved. Source distribution and Docker image approval are separate
-decisions. PR #3 remains Draft and unmerged. Residual risks:
+decisions. Residual risks remain documented in the
 [OSS-001 residual-risk register](docs/validation/OSS-001-residual-risk-decision-register.md)
 (200 unresolved private-history findings, 17 unresolved exclusion mappings,
 three protected unread conversation/memory records, SI-001 unknown impact).
@@ -50,7 +50,14 @@ and a configured model provider. Host Python, uv, public HTTPS, Qdrant and
 Graphify are not required for this path.
 
 The [self-hosted quickstart](docs/runbooks/self-hosted-quickstart.md) is the
-complete setup guide. Clone the existing public repository:
+complete setup guide. This checkout's default Dockerfile is pinned to Amazon
+Linux 2023 for `linux/amd64`. The earlier Debian candidates did not pass the
+image security gate and were not published. Verify the exact source and image
+before use. See the [image security notice and optional Alpine
+evaluation](docs/runbooks/optional-alpine-image.md); no registry image or ARM64
+build is claimed.
+
+Clone the existing public repository:
 
 ```bash
 git clone https://github.com/hzjanuary/open-companion.git

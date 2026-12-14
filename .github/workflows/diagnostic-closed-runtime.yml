@@ -1,0 +1,31 @@
+name: January closed self-host runtime proof
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  closed-runtime:
+    if: github.event_name == 'push' || github.head_ref == 'experiment/al2023-image-audit-dec14'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          version: '0.6.5'
+      - name: Prepare isolated test tooling and native candidate
+        run: |
+          uv sync --all-groups --locked
+          docker build --pull --tag january-self-host:closed-probe .
+      - name: Run existing closed-network Compose operator proof without changing its assertions
+        env:
+          JANUARY_SELF_HOST_TEST_IMAGE: january-self-host:closed-probe
+        run: uv run pytest -m integration backend/tests/integration/test_self_host_runtime.py

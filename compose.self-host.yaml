@@ -46,6 +46,10 @@ services:
       context: .
       dockerfile: Dockerfile
     command: ["python", "/app/self-host/setup_operator.py", "check"]
+    environment:
+      # The CLI can run as an arbitrary host UID. Do not probe the image user's
+      # private HOME for libpq defaults or expose a host home or certificate.
+      HOME: /tmp/january-operator-home
     # Explicit one-shot operation only. Use the host operator UID/GID when
     # writing private files; this profile starts no dependencies or live calls.
     volumes:

@@ -508,6 +508,7 @@ async def main() -> int:
         args.confirm_operator_setup and args.confirm_live_telegram
     ):
         parser.error("Both setup/live confirmation flags are required; no calls made.")
+    stage = "config"
     try:
         if args.operation == "init":
             initialize(args.config)
@@ -549,10 +550,14 @@ async def main() -> int:
             async with httpx.AsyncClient(
                 base_url=args.api_base_url, timeout=10, trust_env=False
             ) as client:
+                stage = "control-auth"
                 api = ControlAPI(client, operator_token(settings))
                 await api.call("GET", "/control/v1/me")
+                stage = "bot-identity"
                 identity = await adapter.verify_identity()
+                stage = "control-setup"
                 updates = await run_setup(settings, policy, api, identity)
+                stage = "local-state"
                 update_config(args.config, updates)
         finally:
             await adapter.aclose()
@@ -575,7 +580,27 @@ async def main() -> int:
         ValueError,
         TypeError,
         KeyError,
-    ):
+    ) as exc:
+        kind = next(
+            label
+            for error_type, label in (
+                (ValidationError, "validation"),
+                (PlatformAdapterError, "platform"),
+                (BootstrapConflictError, "bootstrap-conflict"),
+                (SQLAlchemyError, "sqlalchemy"),
+                (PostgresError, "postgres"),
+                (jwt.PyJWTError, "jwt"),
+                (FileNotFoundError, "file-missing"),
+                (PermissionError, "permission"),
+                (OSError, "os"),
+                (KeyError, "missing-key"),
+                (ValueError, "value"),
+                (TypeError, "type"),
+                (Exception, "unknown"),
+            )
+            if isinstance(exc, error_type)
+        )
+        print(f"Setup diagnostic: {stage}/{kind}", file=sys.stderr)
         print(
             "Operator setup/check failed; values redacted. "
             "Check configuration, policy, authority and service state.",
