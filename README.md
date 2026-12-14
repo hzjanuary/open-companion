@@ -287,6 +287,11 @@ diagnostics. Never post tokens, private conversations, prompts or unredacted
 configuration in issues. No universal security, regulatory compliance or
 end-to-end encryption guarantee is claimed.
 
+## Optional maintainer tooling
+
+The source tree can be explored with standard editor and Git tools. Optional
+code navigation tools are not required to build, run, or contribute to January.
+
 ## License
 
 Licensed under the [MIT License](LICENSE). Third-party material retains its
