@@ -117,6 +117,30 @@ def execute(command: list[str], *, timeout: int = 120) -> str:
             if signature in result.stderr or signature in result.stdout:
                 category = label
                 break
+        for stage in (
+            "config",
+            "control-auth",
+            "bot-identity",
+            "control-setup",
+            "local-state",
+        ):
+            for kind in (
+                "validation",
+                "platform",
+                "bootstrap-conflict",
+                "sqlalchemy",
+                "postgres",
+                "jwt",
+                "file-missing",
+                "permission",
+                "os",
+                "missing-key",
+                "value",
+                "type",
+                "unknown",
+            ):
+                if f"Setup diagnostic: {stage}/{kind}\n" in result.stderr:
+                    category = f"setup_{stage}/{kind}"
     require(
         result.returncode == 0,
         f"Owned runtime proof command failed: {executable} "
