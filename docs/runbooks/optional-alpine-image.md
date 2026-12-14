@@ -1,9 +1,10 @@
 # Optional Alpine local evaluation
 
-January's normal Compose path still builds the default Debian Dockerfile. The
-default image has unresolved high-severity Debian findings. No January image
-is approved for redistribution. Do not treat a source archive as an image
-security attestation or deploy an image with an unresolved audit failure.
+The normal Compose build in this checkout uses a pinned Amazon Linux 2023
+`linux/amd64` Dockerfile. The historical Debian image candidates did not pass
+the high-severity vulnerability gate. No official registry image or ARM64
+approval is implied. A source archive is not an image security attestation;
+verify the exact image before distribution and do not use one with a failing audit.
 
 The optional Alpine Dockerfile is for isolated Linux amd64 evaluation. It
 uses the same locked application dependencies, but its system libraries and
@@ -31,7 +32,7 @@ selection from a private raw environment file, not from ambient shell variables.
 Use that file with `JANUARY_BACKEND_IMAGE=january-self-host:alpine-local` and check
 `config --images` with the documented wrapper before starting the project. Do not
 use the stock Compose build step with the optional Alpine tag, because it would
-overwrite it with the default Debian build. Do not start an external integration
+overwrite it with the default Amazon Linux build. Do not start an external integration
 as part of an offline smoke.
 
 A synthetic amd64 smoke exercised migrations, application readiness and a Redis
