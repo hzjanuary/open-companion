@@ -50,9 +50,12 @@ and a configured model provider. Host Python, uv, public HTTPS, Qdrant and
 Graphify are not required for this path.
 
 The [self-hosted quickstart](docs/runbooks/self-hosted-quickstart.md) is the
-complete setup guide. The default Debian image has unresolved security findings.
-See the [image security notice and optional local Alpine
-evaluation](docs/runbooks/optional-alpine-image.md) before building for operation.
+complete setup guide. This checkout's default Dockerfile is pinned to Amazon
+Linux 2023 for `linux/amd64`. The earlier Debian candidates did not pass the
+image security gate and were not published. Verify the exact source and image
+before use. See the [image security notice and optional Alpine
+evaluation](docs/runbooks/optional-alpine-image.md); no registry image or ARM64
+build is claimed.
 
 Clone the existing public repository:
 
