@@ -97,7 +97,9 @@ def execute(command: list[str], *, timeout: int = 120) -> str:
         if executable == "curl"
         else "command_failure"
     )
-    if result.returncode != 0 and "setup_operator.py" in command:
+    if result.returncode != 0 and any(
+        Path(arg).name == "setup_operator.py" for arg in command
+    ):
         # Report a fixed diagnostic label only; raw process output may contain secrets.
         for signature, label in (
             ("Authenticated setup rejected (HTTP 401)", "setup_unauthorized"),
@@ -112,7 +114,7 @@ def execute(command: list[str], *, timeout: int = 120) -> str:
             ("Operator setup/check failed; values redacted.", "setup_redacted_exception"),
             ("Operator setup/check failed:", "setup_safe_error"),
         ):
-            if signature in result.stderr:
+            if signature in result.stderr or signature in result.stdout:
                 category = label
                 break
     require(
