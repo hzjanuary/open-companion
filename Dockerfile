@@ -1,17 +1,16 @@
 FROM ghcr.io/astral-sh/uv:0.6.5 AS uv
 
-FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS python-base
+FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS python-base
 
-# Apply Debian trixie-security's DSA-6682-1 and DSA-6657-1 even when
-# the pinned official image still bundles older OS packages. Do not
-# remove package metadata or waive unrelated/unfixed scan findings.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade \
-        libssl3t64 libzstd1 openssl openssl-provider-legacy \
-    && for package in libssl3t64 openssl openssl-provider-legacy; do \
-        dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package")" ge 3.5.10-1~deb13u1 || exit 1; \
-    done \
-    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libzstd1)" ge 1.5.7+dfsg-1+deb13u1 \
+# Controlled Bookworm comparison only: advance installed packages from the
+# official signed Debian repositories without deleting package metadata.
+# Keep the independent, unsuppressed HIGH/CRITICAL scan as the release gate.
+RUN grep -qx VERSION_CODENAME=bookworm /etc/os-release \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends upgrade \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' util-linux)" ge 2.38.1-5+deb12u4 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libssl3)" ge 3.0.22-1~deb12u2 \
+    && python -c 'import sqlite3, ssl, sys; assert sys.version_info[:3] == (3, 12, 16); print(ssl.OPENSSL_VERSION, sqlite3.sqlite_version)' \
     && rm -rf /var/lib/apt/lists/*
 
 FROM python-base AS builder
