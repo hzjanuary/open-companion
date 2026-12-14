@@ -2,15 +2,7 @@
 
 Self-hosted social AI companion for Telegram.
 
-**v0.1.0 source-only preview (not released).** The owner has accepted
-documented residual risks for source-only distribution (Option B). Independent
-OpenCode Audit V2 completed with verdict NOT READY; this is not an independent
-security certification. No official prebuilt Docker image, binary or hosted
-service is approved. Source distribution and Docker image approval are separate
-decisions. Residual risks remain documented in the
-[OSS-001 residual-risk register](docs/validation/OSS-001-residual-risk-decision-register.md)
-(200 unresolved private-history findings, 17 unresolved exclusion mappings,
-three protected unread conversation/memory records, SI-001 unknown impact).
+**[v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0).** Download the GitHub source archive or check out the tag and build locally. This preview is not an independent security certification or a recommendation for production use. There is no official prebuilt container image, binary, or hosted service. Review the code, dependencies, and deployment settings before using real conversations or credentials.
 
 [Quality workflow](.github/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
@@ -50,17 +42,12 @@ and a configured model provider. Host Python, uv, public HTTPS, Qdrant and
 Graphify are not required for this path.
 
 The [self-hosted quickstart](docs/runbooks/self-hosted-quickstart.md) is the
-complete setup guide. This checkout's default Dockerfile is pinned to Amazon
-Linux 2023 for `linux/amd64`. The earlier Debian candidates did not pass the
-image security gate and were not published. Verify the exact source and image
-before use. See the [image security notice and optional Alpine
-evaluation](docs/runbooks/optional-alpine-image.md); no registry image or ARM64
-build is claimed.
+complete setup guide. The default Dockerfile targets Amazon Linux 2023 on `linux/amd64`. Verify your chosen source revision and locally built image before use. No official registry image or ARM64 build is provided.
 
-Clone the existing public repository:
+Check out the preview tag:
 
 ```bash
-git clone https://github.com/hzjanuary/open-companion.git
+git clone --branch v0.1.0 https://github.com/hzjanuary/open-companion.git
 cd open-companion
 umask 077
 cp .env.self-host.example .env.self-host
@@ -267,7 +254,6 @@ See [VPS deployment](docs/runbooks/self-hosted-vps.md),
 | Privacy | [Data governance](docs/product/data-governance.md), [encryption ownership](docs/product/encryption-ownership.md) |
 | Security | [Reporting and safe diagnostics](SECURITY.md) |
 | Contributing | [Contribution guide](CONTRIBUTING.md) |
-| Maintainer tooling | [Optional Graphify navigation](docs/maintainers/graphify.md) |
 
 The [documentation index](docs/README.md) links the detailed operational and
 product references. [CHANGELOG.md](CHANGELOG.md) records user-facing changes.
@@ -300,14 +286,6 @@ Read [SECURITY.md](SECURITY.md) before reporting a vulnerability or sharing
 diagnostics. Never post tokens, private conversations, prompts or unredacted
 configuration in issues. No universal security, regulatory compliance or
 end-to-end encryption guarantee is claimed.
-
-## Optional maintainer tooling
-
-Maintainers can optionally use the pinned
-[Graphify integration](docs/maintainers/graphify.md) for local codebase
-navigation. Its default is code-only/local. It is not application runtime,
-a self-host dependency or a contributor requirement; verify graph findings
-against authoritative source.
 
 ## License
 
