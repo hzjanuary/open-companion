@@ -7,7 +7,7 @@ documented residual risks for source-only distribution (Option B). Independent
 OpenCode Audit V2 completed with verdict NOT READY; this is not an independent
 security certification. No official prebuilt Docker image, binary or hosted
 service is approved. Source distribution and Docker image approval are separate
-decisions. PR #3 remains Draft and unmerged. Residual risks:
+decisions. Residual risks remain documented in the
 [OSS-001 residual-risk register](docs/validation/OSS-001-residual-risk-decision-register.md)
 (200 unresolved private-history findings, 17 unresolved exclusion mappings,
 three protected unread conversation/memory records, SI-001 unknown impact).
