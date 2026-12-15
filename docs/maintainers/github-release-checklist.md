@@ -6,7 +6,8 @@ The repository is already public. Follow the
 records remain unchanged. This checklist does not authorize publication.
 
 - [x] Public repository ID, parentless root and existing main/ruleset observed.
-- [x] Owner approved v0.1.0; it remains NOT YET PUBLISHED. No tag/date invented.
+- [x] The [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0) is published; the tag resolves to
+  `991fdbbe00ce9bdcd5f65c01fb501890632e5fee`. No image publication is implied.
 - [x] Private Vulnerability Reporting enabled with owner permission; API readback
   returned `enabled: true` on 2026-11-01. Recheck before publication.
 - [ ] Exact source manifest/classifications, source modes and MIT/NOTICE reviewed.
@@ -27,8 +28,8 @@ records remain unchanged. This checklist does not authorize publication.
 - [ ] Explicit owner release authorization obtained **after** Draft PR handoff.
 
 Future owner actions (outside current authorization): merge through unchanged
-protection, verify resulting main SHA/Quality and audit binding, create annotated
-tag at that exact SHA, then publish the titled GitHub Pre-release with only
-GitHub-generated source ZIP/tar.gz. Recheck absent version/tag first; never move
+protection, verify resulting main SHA/Quality and audit binding, create the
+next approved tag at that exact SHA, then publish the titled GitHub Pre-release
+with only GitHub-generated source ZIP/tar.gz. Verify the next tag is unused; never move
 an existing tag. Reverify downloaded release source archives and record hashes.
 No binary/package/image/model-weight publication or deployment is implied.

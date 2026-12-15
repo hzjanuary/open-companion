@@ -131,7 +131,9 @@ def test_cli_accepts_relative_source_root(candidate: Path) -> None:
         "runtime_brand",
         "readme_phase_jargon",
         "package_version",
-        "unpublished_version",
+        "source_only_changelog_status",
+        "source_only_process_status",
+        "quickstart_release_link",
         "public_repository",
     ],
 )
@@ -220,10 +222,25 @@ def test_isolated_mutations_fail_process(candidate: Path, mutation: str) -> None
         path.write_text(
             path.read_text().replace('version = "0.1.0"', 'version = "0.2.0"')
         )
-    elif mutation == "unpublished_version":
+    elif mutation == "source_only_changelog_status":
         path = candidate / "CHANGELOG.md"
         path.write_text(
-            path.read_text().replace("## v0.1.0 — NOT YET PUBLISHED", "## v0.1.0")
+            path.read_text().replace("## v0.1.0 — SOURCE-ONLY PRE-RELEASE", "## v0.1.0")
+        )
+    elif mutation == "source_only_process_status":
+        path = candidate / "docs/maintainers/release-process.md"
+        path.write_text(
+            path.read_text().replace(
+                "PUBLISHED AS A SOURCE-ONLY PRE-RELEASE.", "PUBLISHED."
+            )
+        )
+    elif mutation == "quickstart_release_link":
+        path = candidate / "docs/runbooks/self-hosted-quickstart.md"
+        path.write_text(
+            path.read_text().replace(
+                "https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0",
+                "https://github.com/hzjanuary/open-companion/releases",
+            )
         )
     elif mutation == "public_repository":
         path = candidate / "README.md"

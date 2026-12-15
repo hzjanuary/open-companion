@@ -20,10 +20,14 @@ change interfaces; always read configuration and migration notes. This is a
 lightweight convention, not a stable public API or LTS promise. Existing
 operator HTTP APIs remain current implementation interfaces.
 
-FIRST PUBLIC VERSION: v0.1.0 — OWNER APPROVED; NOT YET PUBLISHED.
+FIRST PUBLIC VERSION: v0.1.0 — PUBLISHED AS A SOURCE-ONLY PRE-RELEASE.
 
-Package metadata is `0.1.0`. This creates no tag, publication date or release
-history. The existing public repository is https://github.com/hzjanuary/open-companion.
+The [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0) is published on GitHub at tag `v0.1.0`,
+commit `991fdbbe00ce9bdcd5f65c01fb501890632e5fee`. It offers GitHub-generated source ZIP
+and tar.gz archives only, not an official prebuilt image, binary or hosted
+service. Publication is not independent security certification, approval of a
+locally built image, or a recommendation for production use. Package metadata
+alone is never evidence of a release.
 Preserve its public root and subsequent history; identify uncommitted work by
 its reviewed file manifest, modes and SHA-256 content hashes. See the
 [post-publication procedure](post-publication-source-release.md).
@@ -77,8 +81,8 @@ enabled capabilities; local Ollama does not remove Telegram's data boundary.
    run as approval of new files. Repeat affected proof after changes.
 4. Fill the [release notes template](release-notes-template.md), documenting
    source, run, migration head, compatibility, limitations and upgrade path.
-   Keep the approved v0.1.0 entry explicitly NOT YET PUBLISHED until actual
-   publication; add a date and source identity only from observed events.
+   For future versions, distinguish candidate, tagged and published states. Add
+   publication dates and source identities only after verifying them.
 5. Scan the exact current tree for secrets/private content, including all new
    files. Review matches without printing values. If history was not scanned,
    state that limitation; rotation, not deleting a line, invalidates leaked

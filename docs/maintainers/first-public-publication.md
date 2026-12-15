@@ -12,5 +12,6 @@ the earlier snapshot stage. It remains historical evidence, not current
 instructions or proof that an independent audit passed.
 
 Use the [post-publication source-release procedure](post-publication-source-release.md)
-and [current owner checklist](github-release-checklist.md). **v0.1.0 remains
-NOT YET PUBLISHED**, untagged and subject to independent audit and owner approval.
+and [current owner checklist](github-release-checklist.md). The
+[v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0) is already published; its source
+availability does not approve or publish a prebuilt image.

@@ -340,21 +340,29 @@ def validate(root: Path) -> None:
         "Source migrations missing",
     )
     process = (root / "docs/maintainers/release-process.md").read_text()
+    changelog = (root / "CHANGELOG.md").read_text()
+    release_url = "https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0"
+    status = "FIRST PUBLIC VERSION: v0.1.0 — PUBLISHED AS A SOURCE-ONLY PRE-RELEASE."
     require(
-        "FIRST PUBLIC VERSION: v0.1.0 — OWNER APPROVED; NOT YET PUBLISHED." in process,
-        "Approved first-version and unpublished state missing",
+        status in process and release_url in process,
+        "Approved first-version source-only pre-release record missing",
     )
     require(metadata.get("version") == "0.1.0", "Approved package version mismatch")
     require(
-        "## v0.1.0 — NOT YET PUBLISHED\n" in (root / "CHANGELOG.md").read_text(),
-        "Approved unpublished changelog version missing",
+        "## v0.1.0 — SOURCE-ONLY PRE-RELEASE\n" in changelog
+        and release_url in changelog,
+        "Approved source-only changelog version missing",
+    )
+    require(
+        release_url in (root / "docs/runbooks/self-hosted-quickstart.md").read_text(),
+        "Quickstart is missing the published source pre-release link",
     )
     require(
         "https://github.com/hzjanuary/open-companion" in readme,
         "Public repository location missing",
     )
     require(
-        "## Unreleased\n" in (root / "CHANGELOG.md").read_text(),
+        "## Unreleased\n" in changelog,
         "Unreleased changelog missing",
     )
     require(
