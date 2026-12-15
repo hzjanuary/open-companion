@@ -7,10 +7,11 @@ HTTPS, DNS, a reverse proxy, Qdrant, TTS, a monitoring vendor or a corporate
 operator. You are the operator; safety, privacy, authority and finite provider
 budgets still apply.
 
-Source notice: use a reviewed checkout or GitHub-style source archive containing
-this guide, `compose.self-host.yaml` and the self-host scripts. The repository is
-already public; v0.1.0 remains untagged and unpublished. A downloaded source
-archive needs no Git history for the Docker path; retain its exact source identity.
+Start from the [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0). GitHub provides source ZIP and tar.gz
+archives, not a prebuilt container image, binary, or hosted service. Build locally
+from the reviewed source. The tagged Dockerfile targets Amazon Linux 2023 on
+`linux/amd64`; no official ARM64 build is provided. This preview is not an
+independent security certification or a production recommendation.
 
 License: [MIT](../../LICENSE), selected during SPEC-044. See
 [CHANGELOG](../../CHANGELOG.md) for changes and the
@@ -18,18 +19,18 @@ License: [MIT](../../LICENSE), selected during SPEC-044. See
 
 ## 1. Obtain the checkout and tools
 
-Clone the existing public repository:
+Check out the source preview tag:
 
 ```bash
-git clone https://github.com/hzjanuary/open-companion.git
+git clone --branch v0.1.0 https://github.com/hzjanuary/open-companion.git
 cd open-companion
 test -f compose.self-host.yaml
 ```
 
-For meaningful persistent use, pin the reviewed exact commit SHA (or a future
-published release tag), not an assumed release or floating image identity.
-The first public tag remains an owner decision; the package's `0.1.0` field is
-not evidence of a published release. An archive is an alternative to cloning.
+The tag resolves to commit `991fdbbe00ce9bdcd5f65c01fb501890632e5fee`. If you download an archive, extract it and
+run the remaining commands from the extracted source directory. The Docker path
+does not need Git history. Retain the exact source identity and review the chosen
+source and locally built image before using live credentials or conversations.
 
 Commands below use Bash/POSIX file permissions, Docker Engine and the Docker
 Compose plugin with `env_file` `format: raw` support. The doctor checks whether

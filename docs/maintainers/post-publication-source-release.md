@@ -1,7 +1,10 @@
 # Post-publication source release
 
 Target: **January v0.1.0 — Initial Self-hosted Telegram AI Companion Source Preview**.
-This is a source-only GitHub Pre-release proposal; v0.1.0 is NOT YET PUBLISHED.
+The [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0) is published and resolves to
+`991fdbbe00ce9bdcd5f65c01fb501890632e5fee`. It offers GitHub-generated source archives only.
+This document retains the historical candidate sequence and the owner-controlled
+procedure for future releases.
 The owner retains the final release decision. No live Telegram, provider,
 Zalo or LLM judge request is part of synthetic source acceptance.
 
@@ -18,8 +21,9 @@ address in reports. Use the observed owner noreply identity for new commits.
 
 Active ruleset `protect-main` (ID `25766062`) requires a pull request and strict
 `quality`, prevents deletion/non-fast-forward updates and has no bypass actors.
-Preserve it. API inspection on 2026-11-01 found no tags or Releases. Recheck
-these facts before publication; never move or overwrite an existing version.
+Preserve it. The pre-release inspection on 2026-11-01 found no tags or Releases
+then. Recheck the current ruleset and tags before future publication; never move
+or overwrite an existing version.
 
 ## Candidate sequence
 
@@ -49,8 +53,8 @@ these facts before publication; never move or overwrite an existing version.
 ## Separate owner publication procedure
 
 Only after owner authorization: merge through existing protections, verify
-Quality and source review on the resulting main SHA, create the approved
-annotated `v0.1.0` tag at that verified SHA, and publish a GitHub **Pre-release**
+Quality and source review on the resulting main SHA, create the next approved
+unused tag at that verified SHA, and publish a GitHub **Pre-release**
 with reviewed notes and GitHub-generated source ZIP/tar.gz. A changed merge SHA
 needs verification; approval of an earlier PR SHA is not inherited blindly.
 Record the resulting tag target, artifact checksums and actual publication date.

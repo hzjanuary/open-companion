@@ -2,7 +2,7 @@
 
 Record meaningful user-facing changes under Unreleased. On an owner-approved
 release, move its entries to the chosen version/date and link its exact source
-and release notes. No historical release versions or dates are implied here.
+and release notes. Use observed release metadata for published versions.
 
 ## Unreleased
 
@@ -15,12 +15,13 @@ and release notes. No historical release versions or dates are implied here.
   command arguments; fence expired leases, preserve uncertain delivery and
   prevent late edits from restoring redacted content. No schema change.
 - Prepare OSS-001 source-only acceptance and provenance/security evidence;
-  independent audit and final owner release authorization remain pending.
+  retain the documented security limitations for source-only distribution.
 
-## v0.1.0 — NOT YET PUBLISHED
+## v0.1.0 — SOURCE-ONLY PRE-RELEASE
 
-Owner-approved first version; no publication date, tag or GitHub Release exists
-from this preparation. [Draft notes](docs/releases/first-public-release-candidate.md).
+Published as a [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0) (GitHub source ZIP and tar.gz only).
+The tagged source is `991fdbbe00ce9bdcd5f65c01fb501890632e5fee`. No prebuilt container image,
+binary or hosted service is included.
 
 ### Added
 

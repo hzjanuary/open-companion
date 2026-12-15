@@ -40,7 +40,7 @@ and working-memory structure around that truth; it does not install upstream
   [product contracts](product/README.md) and [decisions](decisions/README.md).
 - [Contributing](../CONTRIBUTING.md), [workflow](WORKFLOW.md),
   [security](../SECURITY.md), [MIT](../LICENSE) and [notices](../NOTICE).
-- [v0.1.0 draft notes](releases/first-public-release-candidate.md),
+- [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0),
   [release process](maintainers/release-process.md),
   [owner checklist](maintainers/github-release-checklist.md),
   [new public-root procedure](maintainers/first-public-publication.md)
@@ -53,7 +53,7 @@ remain as behavior/design context. Private implementation receipts, historical
 owner audits and promotion inventories are intentionally omitted. Private source
 checkpoints are explicitly redacted; they are not public repository identities.
 Earlier version/license/publication observations remain historical and are
-superseded by the approved v0.1.0 unpublished snapshot policy.
+superseded by the published [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0).
 
 ## Source-Repository Indexes
 

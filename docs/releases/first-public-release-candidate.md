@@ -1,10 +1,10 @@
 # January v0.1.0 — Initial Self-hosted Telegram AI Companion Source Preview
 
-**NOT YET PUBLISHED · Independent audit pending**
+**Historical candidate notes · not the current release record**
 
-The owner approved v0.1.0. Publication date is not assigned. No tag,
-GitHub Release or official prebuilt image is implied. The source repository is
-already public; this proposed release remains unpublished.
+The [v0.1.0 source-only pre-release](https://github.com/hzjanuary/open-companion/releases/tag/v0.1.0) is now published. These notes preserve the
+pre-publication proposal; consult the GitHub release for the shipped source
+and security limitations. No official prebuilt image is included.
 
 ## Highlights
 
