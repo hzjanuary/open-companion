@@ -223,6 +223,10 @@ enabled requests. Self-hosting does not mean all data remains local. Ollama
 allows local model inference, but Telegram remains an external messaging
 platform.
 
+### Cloud embeddings are not enabled
+
+January's optional semantic index uses embeddings from a local Ollama server with private Qdrant. [Qdrant Cloud Inference](https://qdrant.tech/documentation/cloud/inference/) can generate embeddings in other architectures, but is not a drop-in provider for January. It would need a separate integration, explicit approval for sending text off host, and a freshly built index. Pointing Qdrant at a cloud endpoint does not by itself switch the embedding model.
+
 ## Self-hosting
 
 - **Local Docker Compose:** polling-first, with private PostgreSQL/Redis and
