@@ -1,13 +1,14 @@
 FROM ghcr.io/astral-sh/uv:0.6.5 AS uv
 
 # Linux/amd64 audit candidate. Windows/ARM64 and publishing are outside this test.
-# AWS ALAS2023-2026-3582 covers the Python 3.12 RPMs; ALAS2023-2026-3614 covers Expat.
+# AWS ALAS2023-2026-3582 covers Python 3.12; ALAS2023-2026-3657 covers the Expat RPM.
+# Keep the base image digest locked; use the newer signed repository for the patched RPM.
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261210.0-minimal@sha256:7947ffab94047b754b4a0d487d3423e31ffe098cf404162145d6b0f3ff3ddace AS python-base
-RUN dnf --releasever=2023.12.20261210 --setopt=amazonlinux.gpgcheck=1 --setopt=amazonlinux.repo_gpgcheck=1 --setopt=amazonlinux.skip_if_unavailable=0 --setopt=install_weak_deps=0 -y \
-        install python3.12-3.12.16-2.amzn2023.0.2 python3.12-libs-3.12.16-2.amzn2023.0.2 expat-2.11.0-1.amzn2023.0.1 ca-certificates libstdc++ \
+RUN dnf --releasever=2023.12.20261218 --setopt=amazonlinux.gpgcheck=1 --setopt=amazonlinux.repo_gpgcheck=1 --setopt=amazonlinux.skip_if_unavailable=0 --setopt=install_weak_deps=0 -y \
+        install python3.12-3.12.16-2.amzn2023.0.2 python3.12-libs-3.12.16-2.amzn2023.0.2 expat-2.11.0-1.amzn2023.0.2 ca-certificates libstdc++ \
     && dnf clean all \
     && test "$(rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' python3.12)" = 'python3.12-3.12.16-2.amzn2023.0.2.x86_64' \
-    && test "$(rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' expat)" = 'expat-2.11.0-1.amzn2023.0.1.x86_64' \
+    && test "$(rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' expat)" = 'expat-2.11.0-1.amzn2023.0.2.x86_64' \
     && python3.12 -c 'import pyexpat, sqlite3, ssl, sys; assert sys.version_info[:3] == (3, 12, 16); assert pyexpat.version_info == (2, 11, 0); print(ssl.OPENSSL_VERSION, sqlite3.sqlite_version, pyexpat.EXPAT_VERSION)'
 
 FROM python-base AS builder
