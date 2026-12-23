@@ -102,6 +102,22 @@ volumes to recover a setup problem. See
 [troubleshooting](docs/runbooks/self-hosted-troubleshooting.md) and
 [backup/upgrade guidance](docs/runbooks/self-hosted-upgrades.md).
 
+### Offline preflight walkthrough
+
+![January self-host doctor shows a missing Docker prerequisite and a static pass with the simulated Compose test fixture.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/open-companion/overview.png)
+
+Captured from the offline self-host doctor. The first check shows the actionable
+result when Docker is unavailable; the second uses the checked-in simulated Compose
+fixture. The fixture is not evidence that containers, Telegram, or a model provider
+are ready.
+
+<details>
+<summary>Play the 14-second walkthrough</summary>
+
+![January self-host doctor shows a missing Docker prerequisite and a static pass with the simulated Compose test fixture.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/open-companion/usage.gif)
+
+</details>
+
 ## Features
 
 Optional features need explicit configuration; they are not all enabled by the
