@@ -26,9 +26,9 @@ starting a Docker daemon or any containers. This does not verify typed settings,
 a running bot, Telegram delivery, or model-provider readiness.
 
 <details>
-<summary>Play the 11-second terminal recording</summary>
+<summary>Play the 11-second terminal recording (24 fps)</summary>
 
-![January's real terminal shows the offline template preflight passing with exit status zero.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/open-companion/usage.gif)
+![January's real terminal shows the offline template preflight passing with exit status zero.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/9cd1111cdfc53f72e4d13dab6840ffed2bc701f1/open-companion/usage.gif)
 
 </details>
 
