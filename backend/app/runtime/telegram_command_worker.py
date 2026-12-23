@@ -2064,14 +2064,14 @@ async def _load_state(
         )
         value = row.first()
         if value is None:
-            return "vi", None, None, None, None
+            return "en", None, None, None, None
         _, conversation, participant, assistant, connection, tenant, revision = value
         if (
             tenant.status != TenantStatus.ACTIVE
             or assistant.status != AssistantStatus.ACTIVE
             or connection.status != PlatformConnectionStatus.ACTIVE
         ):
-            return "vi", conversation, participant, None, None
+            return "en", conversation, participant, None, None
         version = (
             await session.get(
                 PersonalityProfileVersionModel,
@@ -2081,7 +2081,7 @@ async def _load_state(
             else None
         )
     language = (
-        "en" if version is not None and version.primary_language == "en" else "vi"
+        "vi" if version is not None and version.primary_language == "vi" else "en"
     )
     return (
         language,
@@ -2375,7 +2375,7 @@ def _candidate(
         text=command_response(code, language=language, detail=detail),
         reply_to_message_id=message_id,
         confidence=1,
-        language=language,
+        language="en",
     )
 
 

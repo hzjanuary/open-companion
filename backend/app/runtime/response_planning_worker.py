@@ -535,12 +535,10 @@ async def consume_once(
                         ResponsePlanCandidate(
                             should_respond=True,
                             reason_code=PlanReasonCode.ACKNOWLEDGEMENT,
-                            text=protection_notice(
-                                "en" if version.primary_language == "en" else "vi"
-                            ),
+                            text=protection_notice("en"),
                             reply_to_message_id=job.message_id,
                             confidence=1.0,
-                            language="en" if version.primary_language == "en" else "vi",
+                            language="en",
                         ),
                         None,
                         None,
@@ -723,7 +721,6 @@ async def consume_once(
                             job.response_schema_version,
                         )
                     else:
-                        language = "en" if version.primary_language == "en" else "vi"
                         await complete(
                             job.id,
                             lease_owner,
@@ -733,13 +730,10 @@ async def consume_once(
                                 text=(
                                     "I couldn't process this media. "
                                     "Please send a text message."
-                                    if language == "en"
-                                    else "Mình chưa xử lý được nội dung này. "
-                                    "Bạn gửi tin nhắn văn bản nhé."
                                 ),
                                 reply_to_message_id=job.message_id,
                                 confidence=1.0,
-                                language=language,
+                                language="en",
                             ),
                             None,
                             None,

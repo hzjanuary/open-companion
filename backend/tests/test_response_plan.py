@@ -226,6 +226,27 @@ def test_prompt_places_personal_context_in_dedicated_untrusted_json_field() -> N
     assert "current message outranks personal context" in request.system_instructions
 
 
+@pytest.mark.parametrize(
+    ("preference", "locale"),
+    [(None, "en"), ("en", "en"), ("auto", "en"), ("vi", "vi")],
+)
+def test_generation_locale_defaults_to_english_and_preserves_saved_preferences(
+    preference: str | None, locale: str
+) -> None:
+    request = build_generation_request(
+        planning_job_id=uuid4(),
+        context=context(),
+        prompt_version="v1",
+        response_schema_version="s1",
+        maximum_output_tokens=100,
+        conversation_type="private",
+        response_mode="mention_only",
+        effective_personality={"primary_language": preference} if preference else None,
+    )
+    assert request.locale_hint == locale
+    assert "defaulting to English" in request.system_instructions
+
+
 def test_personality_snapshot_changes_prompt_deterministically() -> None:
     value = context()
     profile_id, version_id, revision_id = uuid4(), uuid4(), uuid4()

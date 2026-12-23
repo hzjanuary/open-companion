@@ -29,9 +29,8 @@ is not authorization and command handling is complete without it.
 
 This specification adds no public administration API, command framework,
 Telegram SDK, LLM/provider execution, prompt editing, cross-user preferences,
-or SPEC-011 behavior. Command responses are compact Vietnamese by default and
-English for English personalities; they expose no credentials, raw IDs, prompt
-text, or operational details.
+or SPEC-011 behavior. Product-owned command responses use compact English and expose no credentials,
+raw IDs, prompt text, or operational details. User-authored text is unchanged.
 
 ## Acceptance
 

@@ -43,13 +43,11 @@ from app.domain.scheduling import (
     ScheduleView,
 )
 from app.infrastructure.database.models import (
-    ConversationConfigurationRevisionModel,
     ConversationModel,
     OutboundActionModel,
     OutboundDeliveryAttemptModel,
     ParticipantModel,
     ParticipantSchedulePreferenceModel,
-    PersonalityProfileVersionModel,
     ProactiveScheduleCommandReceiptModel,
     ProactiveScheduleModel,
     ProactiveScheduleOccurrenceModel,
@@ -639,31 +637,6 @@ class SqlAlchemySchedulingRepository:
                         continue
                     if row.scheduled_for is None or row.local_date is None:
                         raise ValueError("claimable occurrence timing is redacted")
-                    conversation = await session.get(
-                        ConversationModel, row.conversation_id
-                    )
-                    revision = (
-                        await session.get(
-                            ConversationConfigurationRevisionModel,
-                            conversation.current_configuration_revision_id,
-                        )
-                        if conversation is not None
-                        and conversation.current_configuration_revision_id is not None
-                        else None
-                    )
-                    profile = (
-                        await session.get(
-                            PersonalityProfileVersionModel,
-                            revision.personality_profile_version_id,
-                        )
-                        if revision is not None
-                        else None
-                    )
-                    language = (
-                        "en"
-                        if profile is not None and profile.primary_language == "en"
-                        else "vi"
-                    )
                     claims.append(
                         OccurrenceClaim(
                             row.id,
@@ -678,7 +651,7 @@ class SqlAlchemySchedulingRepository:
                             token,
                             row.schedule_version,
                             row.privacy_revision,
-                            language,
+                            "en",
                         )
                     )
                 return claims

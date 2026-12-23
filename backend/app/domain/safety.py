@@ -143,8 +143,6 @@ class SafetyPolicy:
 def safe_fallback(language: str | None) -> str:
     """Short deterministic text that never repeats rejected content or targets."""
 
-    if language and language.lower().startswith("vi"):
-        return "Minh se giu cuoc tro chuyen nhe nhang va ton trong."
     return "I will keep this conversation respectful and safe."
 
 
@@ -156,8 +154,6 @@ def protection_notice(language: str | None) -> str:
     (FR-07), never as a sanction.
     """
 
-    if language and language.lower().startswith("vi"):
-        return "Minh se han che tuong tac them trong cuoc tro chuyen nay."
     return "I will limit further interaction in this conversation."
 
 

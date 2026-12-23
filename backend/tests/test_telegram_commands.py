@@ -22,8 +22,7 @@ from app.runtime.telegram_command_worker import (
 def test_product_owned_checkin_copy_uses_canonical_name(language: str) -> None:
     text = command_response("schedule_checkin", language=language)
     assert text.startswith("January ")
-    phrase = "How are you doing today?" if language == "en" else "Hom nay"
-    assert phrase in text
+    assert "How are you doing today?" in text
     assert command_response("schedule_checkin", language=language, detail="extra") == (
         f"{text} extra"
     )
