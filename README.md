@@ -16,6 +16,22 @@ model provider, and control how it participates, remembers and responds.
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
 [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
+**Offline preflight walkthrough**
+
+![January's real terminal shows the offline template preflight passing with exit status zero.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/open-companion/overview.png)
+
+Captured in a real Linux terminal with the Docker Compose CLI. The static doctor
+validates a disposable copy of the supplied template and exits successfully without
+starting a Docker daemon or any containers. This does not verify typed settings,
+a running bot, Telegram delivery, or model-provider readiness.
+
+<details>
+<summary>Play the 11-second terminal recording</summary>
+
+![January's real terminal shows the offline template preflight passing with exit status zero.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/open-companion/usage.gif)
+
+</details>
+
 ## What is January?
 
 January joins private chats and Telegram groups with configurable personality,
@@ -101,22 +117,6 @@ Do not run polling and webhook ingress simultaneously. Do not delete persistent
 volumes to recover a setup problem. See
 [troubleshooting](docs/runbooks/self-hosted-troubleshooting.md) and
 [backup/upgrade guidance](docs/runbooks/self-hosted-upgrades.md).
-
-### Offline preflight walkthrough
-
-![January self-host doctor shows a missing Docker prerequisite and a static pass with the simulated Compose test fixture.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/open-companion/overview.png)
-
-Captured from the offline self-host doctor. The first check shows the actionable
-result when Docker is unavailable; the second uses the checked-in simulated Compose
-fixture. The fixture is not evidence that containers, Telegram, or a model provider
-are ready.
-
-<details>
-<summary>Play the 14-second walkthrough</summary>
-
-![January self-host doctor shows a missing Docker prerequisite and a static pass with the simulated Compose test fixture.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/5aca1d810e5652228ac7bd5f9f17c0727baf44ed/open-companion/usage.gif)
-
-</details>
 
 ## Features
 
