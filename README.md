@@ -18,19 +18,11 @@ model provider, and control how it participates, remembers and responds.
 
 **Offline preflight walkthrough**
 
-![January's real terminal shows the offline template preflight passing with exit status zero.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/e4cd0da6e29ec554a0a50afc187d063313eb1b9c/open-companion/overview.png)
+![January's offline template preflight passes in a real terminal using Docker Compose.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/9cd1111cdfc53f72e4d13dab6840ffed2bc701f1/open-companion/usage.gif)
 
-Captured in a real Linux terminal with the Docker Compose CLI. The static doctor
-validates a disposable copy of the supplied template and exits successfully without
-starting a Docker daemon or any containers. This does not verify typed settings,
-a running bot, Telegram delivery, or model-provider readiness.
-
-<details>
-<summary>Play the 11-second terminal recording (24 fps)</summary>
-
-![January's real terminal shows the offline template preflight passing with exit status zero.](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/9cd1111cdfc53f72e4d13dab6840ffed2bc701f1/open-companion/usage.gif)
-
-</details>
+The static doctor validates a disposable template with the Docker Compose CLI.
+No daemon or containers are started. This does not verify typed settings, service,
+Telegram, or model-provider readiness.
 
 ## What is January?
 
