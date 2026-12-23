@@ -114,6 +114,8 @@ minimal first-run profile.
 - Bounded conversation context, authoritative direct-reply context and ordered
   delivery of longer answers.
 - Schema-validated response plans and policy checks before platform actions.
+- Built-in commands, notices, and reminders use English. User-authored content
+  and saved language preferences for generated replies are unchanged.
 - Reply-only `/regenerate` and private `/feedback helpful` or
   `/feedback unhelpful` controls.
   [Reply UX](docs/runbooks/telegram-conversation-ux.md) ·

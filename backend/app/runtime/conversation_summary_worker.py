@@ -450,7 +450,7 @@ def _request(
         context=context,
         prompt_version="conversation-summary-prompt-v1",
         response_schema_version="conversation-summary-v1",
-        locale_hint="vi",
+        locale_hint="en",
         maximum_output_tokens=maximum_output_tokens,
         system_instructions=(
             "Produce only JSON matching the required schema. Summarize the supplied "

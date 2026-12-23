@@ -52,15 +52,11 @@ def _thresholds(**overrides) -> SignalThresholds:
     return SignalThresholds(**values)
 
 
-def test_protection_notice_is_content_free_and_language_aware() -> None:
+def test_protection_notice_is_content_free_and_uses_english_product_copy() -> None:
     english = protection_notice("en")
-    vietnamese = protection_notice("vi")
-    assert english and vietnamese
-    assert english != vietnamese
     assert "I will limit further interaction" in english
-    for language in (None, "auto", "de", "fr"):
+    for language in (None, "auto", "de", "fr", "vi", "vi-VN"):
         assert protection_notice(language) == english
-    assert protection_notice("vi-VN") == vietnamese
 
 
 def test_evaluate_protection_requires_threshold_exceeded() -> None:

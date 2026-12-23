@@ -14,6 +14,12 @@ from app.application.personality import (
 
 def test_personality_defaults_hash_and_merge_are_deterministic() -> None:
     base = default_personality()
+    assert base.primary_language == "en"
+    assert base.self_reference == "I"
+    previous = base.model_copy(
+        update={"primary_language": "vi", "self_reference": "mình"}
+    )
+    assert PersonalityValues.model_validate(previous.model_dump()) == previous
     assert content_hash(base) == content_hash(base)
     effective = merge_effective(
         base,

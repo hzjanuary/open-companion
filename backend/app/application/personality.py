@@ -15,7 +15,7 @@ class PersonalityValues(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
     role: Literal["friendly_group_companion"] = "friendly_group_companion"
-    primary_language: Literal["vi", "en", "auto"] = "auto"
+    primary_language: Literal["vi", "en", "auto"] = "en"
     self_reference: str = Field(min_length=1, max_length=32)
     default_length: Literal["short", "medium"] = "short"
     formality: Literal["casual", "neutral"] = "casual"
@@ -84,7 +84,7 @@ class PersonalityOverrides(BaseModel):
 
 def default_personality() -> PersonalityValues:
     return PersonalityValues(
-        self_reference="mình",
+        self_reference="I",
         humor_level=0.55,
         teasing_level=0.2,
         emoji_frequency=0.3,

@@ -2309,7 +2309,7 @@ C. Automatically follow the user’s language
 Proposed default:
 
 ```text
-C, with Vietnamese as the default
+C, with English as the default for generated replies and the only built-in UI language
 ```
 
 ---

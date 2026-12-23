@@ -118,6 +118,7 @@ class ResponsePlanPolicy:
                 language=candidate.language,
             )
         interaction = candidate.interaction
+        language = candidate.language
         teasing_targets = tuple(
             dict.fromkeys(interaction.teasing_target_participant_ids)
         )
@@ -141,6 +142,7 @@ class ResponsePlanPolicy:
             interaction = InteractionMetadata(kind=InteractionKind.NEUTRAL)
             sticker = None
             text = safe_fallback(candidate.language)
+            language = "en"
         if interaction.kind == InteractionKind.TEASING and not teasing_targets:
             raise ValueError("teasing target is outside context")
         return ResponsePlanCandidate(
@@ -155,7 +157,7 @@ class ResponsePlanPolicy:
             mentions=list(mentions),
             sticker_intent=sticker,
             confidence=candidate.confidence,
-            language=candidate.language,
+            language=language,
             interaction=interaction,
         )
 
